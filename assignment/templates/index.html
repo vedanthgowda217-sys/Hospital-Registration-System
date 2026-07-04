@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Patient Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🏥 Hospital Patient Registration System</h1>
+
+    <div class="form">
+
+        <label>Patient ID</label>
+        <input type="text" id="patientId">
+
+        <label>Patient Name</label>
+        <input type="text" id="patientName">
+
+        <label>Age</label>
+        <input type="number" id="age">
+
+        <label>Gender</label>
+
+        <div class="gender">
+            <label><input type="radio" name="gender" value="Male" checked> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+        </div>
+
+        <label>Department</label>
+
+        <select id="department">
+            <option>General Medicine</option>
+            <option>Cardiology</option>
+            <option>Orthopedics</option>
+            <option>Neurology</option>
+            <option>Pediatrics</option>
+        </select>
+
+        <label>Symptoms</label>
+
+        <textarea id="symptoms" rows="4"></textarea>
+
+        <div class="buttons">
+            <button class="register" onclick="registerPatient()">Register Patient</button>
+            <button class="delete" onclick="deletePatient()">Delete Patient</button>
+            <button class="view" onclick="viewPatients()">View Patients</button>
+        </div>
+
+    </div>
+
+    <table id="patientTable">
+        <thead>
+            <tr>
+                <th>Select</th>
+                <th>Patient ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Department</th>
+                <th>Symptoms</th>
+            </tr>
+        </thead>
+
+        <tbody></tbody>
+    </table>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
